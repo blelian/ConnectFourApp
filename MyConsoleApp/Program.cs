@@ -1,12 +1,18 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
-Console.WriteLine($"The current time is: {DateTime.Now}");
+﻿int result = Fibonacci(5);
+Console.WriteLine(result);
 
-// Calculate days until next Christmas
-DateTime today = DateTime.Today;
-int year = today.Month == 12 && today.Day > 25 ? today.Year + 1 : today.Year;
-DateTime nextChristmas = new DateTime(year, 12, 25);
-int daysUntilChristmas = (nextChristmas - today).Days;
+static int Fibonacci(int n)
+{
+    int n1 = 0;
+    int n2 = 1;
+    int sum;
 
-// Output the number of days until Christmas
-Console.WriteLine($"There are {daysUntilChristmas} days until the next Christmas!");
+    for (int i = 2; i <= n; i++)
+    {
+        sum = n1 + n2;
+        n1 = n2;
+        n2 = sum;
+    }
+
+    return n == 0 ? n1 : n2;
+}
